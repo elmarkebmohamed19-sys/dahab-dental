@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مراكز دهب للأسنان | Dahab Dental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --gold: #d4af37;
+            --gold-hover: #b8962e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
+
+        /* شاشة الدخول متناسقة مع الموبايل */
+        #login-screen {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%); padding: 16px;
+        }
+        .login-box {
+            background: var(--card); padding: 30px 20px; border-radius: 18px; width: 100%; max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center; border-top: 5px solid var(--gold);
+        }
+        .logo-badge {
+            width: 64px; height: 64px; background: var(--navy); color: var(--gold); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px;
+            border: 2px solid var(--gold);
+        }
+        .login-box h1 { font-size: 21px; color: var(--navy); font-weight: 800; }
+        .login-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+        .input-group { text-align: right; margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+        input, select {
+            width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+            font-size: 15px; outline: none; background: #fff;
+        }
+        input:focus, select:focus { border-color: var(--gold); }
+        .btn {
+            padding: 12px 16px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+            font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-gold { background: var(--gold); color: var(--navy); width: 100%; font-size: 16px; }
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+        .demo-accounts {
+            margin-top: 16px; background: #f8fafc; padding: 10px; border-radius: 10px;
+            font-size: 11px; text-align: right; border: 1px dashed #cbd5e1; line-height: 1.9;
+        }
+        .demo-accounts span { display: inline-block; background: #e2e8f0; padding: 2px 7px; border-radius: 6px; cursor: pointer; margin: 2px; font-weight: 700; }
+
+        /* الهيدر العلوي للموبايل */
+        #app-screen { display: none; }
+        .topbar {
+            background: var(--navy); color: #fff; padding: 10px 14px;
+            border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 100;
+        }
+        .topbar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .brand { display: flex; align-items: center; gap: 8px; }
+        .brand h2 { font-size: 16px; color: var(--gold); line-height: 1.2; }
+        .brand small { font-size: 11px; color: #cbd5e1; display: block; }
+        .branch-switcher select {
+            background: var(--navy-light); color: #fff; border: 1px solid var(--gold);
+            padding: 7px 10px; font-size: 13px; border-radius: 8px; width: 100%;
+        }
+
+        /* شريط تنقل سفلي ثابت زي تطبيقات الموبايل */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy);
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 6px 4px; border-top: 2px solid var(--gold); z-index: 200;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+        }
+        .nav-item {
+            background: transparent; border: none; color: #94a3b8; font-size: 10px; font-weight: 700;
+            display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+            padding: 4px 6px; border-radius: 8px; flex: 1;
+        }
+        .nav-item .ico { font-size: 18px; }
+        .nav-item.active { color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+
+        .container { max-width: 900px; margin: 14px auto; padding: 0 12px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1.4fr; } }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+
+        .card { background: var(--card); padding: 15px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 14px; }
+        .card h3 { font-size: 15px; color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+
+        .stat-card { border-top: 3px solid var(--gold); padding: 10px 8px; text-align: center; }
+        .stat-card h4 { color: var(--muted); font-size: 11px; }
+        .stat-card .val { font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px; }
+        th, td { padding: 9px 8px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: var(--navy); font-weight: 700; }
+        .badge { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-waiting { background: #fef3c7; color: #b45309; }
+        .badge-in_progress { background: #dbeafe; color: #1d4ed8; }
+        .badge-completed { background: #d1fae5; color: #047857; }
+        .badge-branch { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; }
+
+        /* خريطة الأسنان متناسقة مع شاشة الموبايل (8 أسنان في كل صف) */
+        .dental-chart-box { background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center; margin-bottom: 14px; }
+        .jaw-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 6px 0; }
+        .tooth-btn {
+            padding: 6px 2px; border: 1.5px solid #94a3b8; border-radius: 6px; background: #fff;
+            font-weight: 700; font-size: 11px; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .tooth-btn.selected { background: var(--gold); color: var(--navy); border-color: var(--navy); }
+        .tooth-btn.treated { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="login-screen">
+    <div class="login-box">
+        <div class="logo-badge">🦷</div>
+        <h1>مراكز دهب للأسنان</h1>
+        <p>فرع مول دار مصر • فرع مول سايلو</p>
+        <div class="input-group">
+            <label>اسم المستخدم</label>
+            <input type="text" id="login-user" value="admin">
+        </div>
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="login-pass" value="1234">
+        </div>
+        <button class="btn btn-gold" onclick="login()">دخول النظام</button>
+        <div id="login-error" style="color: var(--danger); font-size: 12px; margin-top: 8px;"></div>
+        <div class="demo-accounts">
+            <strong>اضغط لاختيار حساب تجريبي (الباسورد 1234):</strong><br>
+            <span onclick="fillLogin('admin')">الإدارة (admin)</span>
+            <span onclick="fillLogin('dr_darmasr')">طبيب دار مصر</span>
+            <span onclick="fillLogin('dr_silo')">طبيب سايلو</span>
+            <span onclick="fillLogin('rec_darmasr')">استقبال دار مصر</span>
+        </div>
+    </div>
+</div>
+
+<!-- شاشة النظام الرئيسية -->
+<div id="app-screen">
+    <div class="topbar">
+        <div class="topbar-row">
+            <div class="brand">
+                <span style="font-size: 24px;">🦷</span>
+                <div>
+                    <h2>مراكز دهب للأسنان</h2>
+                    <small id="user-info"></small>
+                </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="logout()">خروج</button>
+        </div>
+        <div class="branch-switcher">
+            <select id="active-branch" onchange="refreshAllData()">
+                <option value="all">📍 عرض: جميع الفروع (دار مصر + سايلو)</option>
+                <option value="1">📍 فرع مول دار مصر</option>
+                <option value="2">📍 فرع مول سايلو</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 1. الاستقبال -->
+        <div id="sec-reception" class="section active">
+            <div class="card">
+                <h3>⏳ قائمة الانتظار اليومية</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>المريض</th><th>الفرع</th><th>الزيارة</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                        <tbody id="appointments-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📅 حجز موعد في الانتظار</h3>
+                    <div class="input-group"><label>المريض *</label><select id="app-patient"></select></div>
+                    <div class="input-group"><label>الفرع *</label>
+                        <select id="app-branch"><option value="1">فرع مول دار مصر</option><option value="2">فرع مول سايلو</option></select>
+                    </div>
+                    <div class="input-group"><label>الطبيب</label><select id="app-doctor"></select></div>
+                    <div class="input-group"><label>نوع الزيارة</label>
+                        <select id="app-type"><option>كشف جديد</option><option>جلسة علاج</option><option>استشارة</option><option>تركيبات</option></select>
+                    </div>
+                    <button class="btn btn-gold" onclick="addAppointment()">إضافة لقائمة الانتظار</button>
+                </div>
+
+                <div class="card">
+                    <h3>➕ فتح ملف مريض جديد</h3>
+                    <div class="input-group"><label>اسم المريض *</label><input type="text" id="p-name"></div>
+                    <div class="input-group"><label>رقم الموبايل *</label><input type="tel" id="p-phone"></div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div class="input-group"><label>السن</label><input type="number" id="p-age"></div>
+                        <div class="input-group"><label>النوع</label><select id="p-gender"><option>ذكر</option><option>أنثى</option></select></div>
+                    </div>
+                    <div class="input-group"><label>التاريخ المرضي / حساسية</label><input type="text" id="p-history" placeholder="مثال: ضغط، سكر..."></div>
+                    <button class="btn btn-navy" style="width:100%" onclick="addPatient()">حفظ ملف المريض</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. خريطة الأسنان -->
+        <div id="sec-dental" class="section">
+            <div class="card">
+                <h3>🦷 خريطة الأسنان وخطة العلاج</h3>
+                <div class="input-group">
+                    <label>اختر المريض:</label>
+                    <select id="dental-patient-select" onchange="loadPatientTreatments()"></select>
+                </div>
+                <div id="patient-medical-alert" style="background:#fef2f2; color:#b91c1c; padding:8px 12px; border-radius:8px; font-weight:700; font-size:12px; margin-bottom:10px; display:none;"></div>
+
+                <div class="dental-chart-box">
+                    <small style="color:var(--muted); font-weight:700;">الفك العلوي (اضغط على السن)</small>
+                    <div class="jaw-grid" id="upper-jaw-r"></div>
+                    <div class="jaw-grid" id="upper-jaw-l"></div>
+                    <hr style="margin: 8px 0; border-color: #cbd5e1;">
+                    <div class="jaw-grid" id="lower-jaw-r"></div>
+                    <div class="jaw-grid" id="lower-jaw-l"></div>
+                    <small style="color:var(--muted); font-weight:700;">الفك السفلي</small>
+                </div>
+
+                <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:15px;">
+                    <div class="input-group"><label>رقم السن المختار *</label><input type="number" id="tr-tooth" placeholder="اضغط على سن من الأعلى"></div>
+                    <div class="input-group"><label>الإجراء العلاجي *</label>
+                        <select id="tr-procedure">
+                            <option>حشو عصب (Endo)</option>
+                            <option>حشو تجميلي (Composite)</option>
+                            <option>خلع جراحي / عادي</option>
+                            <option>طربوش زيركون</option>
+                            <option>تنظيف جير وتلميع</option>
+                            <option>زراعة أسنان</option>
+                        </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <div class="input-group"><label>التكلفة الكلية</label><input type="number" id="tr-cost" value="1000"></div>
+                        <div class="input-group"><label>المدفوع مقدم</label><input type="number" id="tr-paid" value="500"></div>
+                    </div>
+                    <button class="btn btn-navy" style="width:100%" onclick="addTreatment()">حفظ العلاج وتحصيل المقدم</button>
+                </div>
+
+                <h3>📑 خطط العلاج والأقساط</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>السن</th><th>الإجراء</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>دفعة</th></tr></thead>
+                        <tbody id="treatments-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. معامل التركيبات -->
+        <div id="sec-lab" class="section">
+            <div class="card">
+                <h3>📦 متابعة التركيبات بالمعامل</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>المريض</th><th>الفرع</th><th>المعمل والتركيبة</th><th>اللون</th><th>الحالة</th><th>تحديث</th></tr></thead>
+                        <tbody id="lab-list"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🔬 إرسال طلب تركيبة للمعمل</h3>
+                <div class="input-group"><label>المريض *</label><select id="lab-patient"></select></div>
+                <div class="input-group"><label>الفرع *</label><select id="lab-branch"><option value="1">فرع مول دار مصر</option><option value="2">فرع مول سايلو</option></select></div>
+                <div class="input-group"><label>اسم المعمل *</label><input type="text" id="lab-name" placeholder="معمل النخبة"></div>
+                <div class="input-group"><label>نوع التركيبة *</label><input type="text" id="lab-work" placeholder="طربوش زيركون"></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="input-group"><label>اللون (Shade)</label><input type="text" id="lab-shade" placeholder="A2"></div>
+                    <div class="input-group"><label>تكلفة المعمل</label><input type="number" id="lab-cost" value="0"></div>
+                </div>
+                <div class="input-group"><label>تاريخ التسليم</label><input type="date" id="lab-due"></div>
+                <button class="btn btn-navy" style="width:100%" onclick="addLabOrder()">إرسال للمعمل</button>
+            </div>
+        </div>
+
+        <!-- 4. الخزينة والحسابات -->
+        <div id="sec-finance" class="section">
+            <div class="grid-3">
+                <div class="card stat-card"><h4>الإيرادات</h4><div class="val" id="fin-income" style="color:var(--success)">0 ج.م</div></div>
+                <div class="card stat-card"><h4>المصروفات</h4><div class="val" id="fin-expense" style="color:var(--danger)">0 ج.م</div></div>
+                <div class="card stat-card"><h4>الصافي</h4><div class="val" id="fin-net">0 ج.م</div></div>
+            </div>
+            <div class="card">
+                <h3>💸 تسجيل مصروف</h3>
+                <div class="input-group"><label>الفرع</label><select id="exp-branch"><option value="1">فرع مول دار مصر</option><option value="2">فرع مول سايلو</option></select></div>
+                <div class="input-group"><label>البند *</label><input type="text" id="exp-cat" placeholder="خامات، معمل..."></div>
+                <div class="input-group"><label>المبلغ *</label><input type="number" id="exp-amount"></div>
+                <button class="btn btn-danger" style="width:100%" onclick="addExpense()">تسجيل المصروف</button>
+            </div>
+            <div class="card">
+                <h3>📊 سجل الحركات المالية</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الفرع</th><th>البيان</th><th>المبلغ</th></tr></thead>
+                        <tbody id="finance-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. المستخدمين -->
+        <div id="sec-users" class="section">
+            <div class="card">
+                <h3>👥 المستخدمين (<span id="users-count">0</span> / 12)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الاسم</th><th>الدخول</th><th>الدور</th><th>الفرع</th></tr></thead>
+                        <tbody id="users-list"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <h3>➕ إضافة مستخدم</h3>
+                <div class="input-group"><label>الاسم *</label><input type="text" id="u-name"></div>
+                <div class="input-group"><label>اسم الدخول *</label><input type="text" id="u-user"></div>
+                <div class="input-group"><label>كلمة المرور *</label><input type="text" id="u-pass" value="1234"></div>
+                <div class="input-group"><label>الدور</label><select id="u-role"><option value="doctor">طبيب</option><option value="reception">استقبال</option><option value="admin">إدارة</option></select></div>
+                <div class="input-group"><label>الفرع</label><select id="u-branch"><option value="1">فرع مول دار مصر</option><option value="2">فرع مول سايلو</option><option value="">جميع الفروع</option></select></div>
+                <button class="btn btn-navy" style="width:100%" onclick="addUser()">حفظ المستخدم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي للموبايل -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('reception', this)"><span class="ico">📋</span>الاستقبال</button>
+        <button class="nav-item" onclick="switchTab('dental', this)"><span class="ico">🦷</span>الأسنان</button>
+        <button class="nav-item" onclick="switchTab('lab', this)"><span class="ico">🔬</span>المعمل</button>
+        <button class="nav-item" id="tab-finance" onclick="switchTab('finance', this)"><span class="ico">💰</span>الخزينة</button>
+        <button class="nav-item" id="tab-users" onclick="switchTab('users', this)"><span class="ico">👥</span>الطاقم</button>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    let allPatients = [];
+
+    function fillLogin(u) { document.getElementById('login-user').value = u; document.getElementById('login-pass').value = '1234'; }
+
+    async function login() {
+        const username = document.getElementById('login-user').value;
+        const password = document.getElementById('login-pass').value;
+        const res = await fetch('/api/login', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) { document.getElementById('login-error').innerText = data.error; return; }
+        
+        currentUser = data.user;
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-screen').style.display = 'block';
+        document.getElementById('user-info').innerText = `${currentUser.full_name}`;
+
+        const branchSel = document.getElementById('active-branch');
+        if (currentUser.branch_id) {
+            branchSel.value = currentUser.branch_id;
+            branchSel.disabled = true;
+        }
+        if (currentUser.role !== 'admin') {
+            document.getElementById('tab-finance').style.display = 'none';
+            document.getElementById('tab-users').style.display = 'none';
+        }
+        buildDentalChart();
+        refreshAllData();
+    }
+
+    function logout() { location.reload(); }
+
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        document.getElementById('sec-' + tab).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function buildDentalChart() {
+        const ur = [18,17,16,15,14,13,12,11], ul = [21,22,23,24,25,26,27,28];
+        const lr = [48,47,46,45,44,43,42,41], ll = [31,32,33,34,35,36,37,38];
+        const mk = arr => arr.map(n => `<button class="tooth-btn" id="tooth-${n}" onclick="selectTooth(${n})">🦷<span>${n}</span></button>`).join('');
+        document.getElementById('upper-jaw-r').innerHTML = mk(ur);
+        document.getElementById('upper-jaw-l').innerHTML = mk(ul);
+        document.getElementById('lower-jaw-r').innerHTML = mk(lr);
+        document.getElementById('lower-jaw-l').innerHTML = mk(ll);
+    }
+
+    function selectTooth(num) {
+        document.querySelectorAll('.tooth-btn').forEach(b => b.classList.remove('selected'));
+        document.getElementById('tooth-' + num).classList.add('selected');
+        document.getElementById('tr-tooth').value = num;
+    }
+
+    async function refreshAllData() {
+        const branch = document.getElementById('active-branch').value;
+        await loadMeta();
+        await loadPatients();
+        await loadAppointments(branch);
+        await loadLabOrders(branch);
+        if (currentUser.role === 'admin') {
+            await loadFinance(branch);
+            await loadUsers();
+        }
+    }
+
+    async function loadMeta() {
+        const res = await fetch('/api/meta');
+        const data = await res.json();
+        document.getElementById('app-doctor').innerHTML = data.doctors.map(d => `<option value="${d.id}">${d.full_name}</option>`).join('');
+    }
+
+    async function loadPatients() {
+        const res = await fetch('/api/patients');
+        allPatients = await res.json();
+        const opts = allPatients.map(p => `<option value="${p.id}">${p.full_name} (${p.phone})</option>`).join('');
+        document.getElementById('app-patient').innerHTML = opts;
+        document.getElementById('dental-patient-select').innerHTML = opts;
+        document.getElementById('lab-patient').innerHTML = opts;
+        if (allPatients.length > 0) loadPatientTreatments();
+    }
+
+    async function addPatient() {
+        const body = {
+            full_name: document.getElementById('p-name').value,
+            phone: document.getElementById('p-phone').value,
+            age: document.getElementById('p-age').value,
+            gender: document.getElementById('p-gender').value,
+            medical_history: document.getElementById('p-history').value
+        };
+        if (!body.full_name || !body.phone) return alert('أدخل اسم المريض والموبايل');
+        await fetch('/api/patients', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        document.getElementById('p-name').value = ''; document.getElementById('p-phone').value = '';
+        alert('✅ تم حفظ ملف المريض');
+        loadPatients();
+    }
+
+    async function addAppointment() {
+        const body = {
+            patient_id: document.getElementById('app-patient').value,
+            branch_id: document.getElementById('app-branch').value,
+            doctor_id: document.getElementById('app-doctor').value,
+            visit_type: document.getElementById('app-type').value
+        };
+        await fetch('/api/appointments', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        loadAppointments(document.getElementById('active-branch').value);
+    }
+
+    async function loadAppointments(branch) {
+        const res = await fetch(`/api/appointments?branch_id=${branch}`);
+        const list = await res.json();
+        const statusAr = { waiting: 'انتظار', in_progress: 'بالكشف', completed: 'تمت' };
+        document.getElementById('appointments-list').innerHTML = list.map(a => `
+            <tr>
+                <td><strong>${a.patient_name}</strong><br><small>${a.phone}</small></td>
+                <td><span class="badge badge-branch">${a.branch_name.replace('فرع ', '')}</span></td>
+                <td>${a.visit_type}</td>
+                <td><span class="badge badge-${a.status}">${statusAr[a.status]}</span></td>
+                <td>
+                    ${a.status === 'waiting' ? `<button class="btn btn-navy btn-sm" onclick="updateApp(${a.id}, 'in_progress')">دخول</button>` : ''}
+                    ${a.status !== 'completed' ? `<button class="btn btn-success btn-sm" onclick="updateApp(${a.id}, 'completed')">إنهاء</button>` : '✔'}
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function updateApp(id, status) {
+        await fetch(`/api/appointments/${id}/status`, { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ status }) });
+        loadAppointments(document.getElementById('active-branch').value);
+    }
+
+    async function loadPatientTreatments() {
+        const pid = document.getElementById('dental-patient-select').value;
+        if (!pid) return;
+        const patient = allPatients.find(p => p.id == pid);
+        const alertBox = document.getElementById('patient-medical-alert');
+        if (patient && patient.medical_history) {
+            alertBox.style.display = 'block';
+            alertBox.innerText = '⚠️ تنبيه طبي: ' + patient.medical_history;
+        } else { alertBox.style.display = 'none'; }
+
+        const res = await fetch(`/api/treatments/${pid}`);
+        const list = await res.json();
+        document.querySelectorAll('.tooth-btn').forEach(b => b.classList.remove('treated'));
+        list.forEach(t => {
+            const el = document.getElementById('tooth-' + t.tooth_number);
+            if (el) el.classList.add('treated');
+        });
+
+        document.getElementById('treatments-list').innerHTML = list.map(t => {
+            const rem = parseFloat(t.total_cost) - parseFloat(t.paid_amount);
+            return `<tr>
+                <td><strong>#${t.tooth_number}</strong></td>
+                <td>${t.procedure_name}</td>
+                <td>${t.total_cost}</td>
+                <td style="color:var(--success);font-weight:bold;">${t.paid_amount}</td>
+                <td style="color:var(--danger);font-weight:bold;">${rem}</td>
+                <td>${rem > 0 ? `<button class="btn btn-gold btn-sm" onclick="payInstallment(${t.id}, ${rem})">سداد</button>` : '✔'}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    async function addTreatment() {
+        const pid = document.getElementById('dental-patient-select').value;
+        const branch = document.getElementById('active-branch').value === 'all' ? 1 : document.getElementById('active-branch').value;
+        const body = {
+            patient_id: pid, branch_id: branch, doctor_id: currentUser.id,
+            tooth_number: document.getElementById('tr-tooth').value,
+            procedure_name: document.getElementById('tr-procedure').value,
+            total_cost: document.getElementById('tr-cost').value,
+            paid_amount: document.getElementById('tr-paid').value
+        };
+        if (!body.tooth_number) return alert('اختر رقم السن من الخريطة أولاً');
+        await fetch('/api/treatments', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        loadPatientTreatments();
+        if (currentUser.role === 'admin') loadFinance(document.getElementById('active-branch').value);
+    }
+
+    async function payInstallment(tid, maxRem) {
+        const amount = prompt(`مبلغ الدفعة (المتبقي ${maxRem}):`, maxRem);
+        if (!amount || isNaN(amount) || amount <= 0) return;
+        const branch = document.getElementById('active-branch').value === 'all' ? 1 : document.getElementById('active-branch').value;
+        await fetch(`/api/treatments/${tid}/pay`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ amount, branch_id: branch }) });
+        loadPatientTreatments();
+        if (currentUser.role === 'admin') loadFinance(document.getElementById('active-branch').value);
+    }
+
+    async function addLabOrder() {
+        const body = {
+            patient_id: document.getElementById('lab-patient').value,
+            branch_id: document.getElementById('lab-branch').value,
+            lab_name: document.getElementById('lab-name').value,
+            work_type: document.getElementById('lab-work').value,
+            tooth_shade: document.getElementById('lab-shade').value,
+            lab_cost: document.getElementById('lab-cost').value,
+            due_date: document.getElementById('lab-due').value
+        };
+        if (!body.lab_name || !body.work_type) return alert('أدخل اسم المعمل ونوع التركيبة');
+        await fetch('/api/lab-orders', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        loadLabOrders(document.getElementById('active-branch').value);
+    }
+
+    async function loadLabOrders(branch) {
+        const res = await fetch(`/api/lab-orders?branch_id=${branch}`);
+        const list = await res.json();
+        const st = { sent: 'بالمعمل', received: 'وصلت', delivered: 'سُلمت' };
+        document.getElementById('lab-list').innerHTML = list.map(l => `
+            <tr>
+                <td>${l.patient_name}</td>
+                <td>${l.branch_name.replace('فرع ', '')}</td>
+                <td><strong>${l.lab_name}</strong><br>${l.work_type}</td>
+                <td>${l.tooth_shade || '-'}</td>
+                <td><span class="badge badge-waiting">${st[l.status]}</span></td>
+                <td>
+                    ${l.status === 'sent' ? `<button class="btn btn-navy btn-sm" onclick="updateLab(${l.id}, 'received')">استلام</button>` : ''}
+                    ${l.status === 'received' ? `<button class="btn btn-success btn-sm" onclick="updateLab(${l.id}, 'delivered')">تسليم</button>` : ''}
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function updateLab(id, status) {
+        await fetch(`/api/lab-orders/${id}/status`, { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ status }) });
+        loadLabOrders(document.getElementById('active-branch').value);
+    }
+
+    async function loadFinance(branch) {
+        const res = await fetch(`/api/finance?branch_id=${branch}`);
+        const list = await res.json();
+        let inc = 0, exp = 0;
+        document.getElementById('finance-list').innerHTML = list.map(t => {
+            if (t.type === 'income') inc += parseFloat(t.amount); else exp += parseFloat(t.amount);
+            return `<tr>
+                <td>${(t.branch_name || '-').replace('فرع ', '')}</td>
+                <td>${t.category}</td>
+                <td style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'};font-weight:bold;">${t.type === 'income' ? '+' : '-'}${t.amount}</td>
+            </tr>`;
+        }).join('');
+        document.getElementById('fin-income').innerText = inc.toLocaleString() + ' ج';
+        document.getElementById('fin-expense').innerText = exp.toLocaleString() + ' ج';
+        document.getElementById('fin-net').innerText = (inc - exp).toLocaleString() + ' ج';
+    }
+
+    async function addExpense() {
+        const body = {
+            branch_id: document.getElementById('exp-branch').value,
+            category: document.getElementById('exp-cat').value,
+            amount: document.getElementById('exp-amount').value
+        };
+        if (!body.category || !body.amount) return alert('أدخل البند والمبلغ');
+        await fetch('/api/finance/expense', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        document.getElementById('exp-cat').value = ''; document.getElementById('exp-amount').value = '';
+        loadFinance(document.getElementById('active-branch').value);
+    }
+
+    async function loadUsers() {
+        const res = await fetch('/api/users');
+        const list = await res.json();
+        document.getElementById('users-count').innerText = list.length;
+        document.getElementById('users-list').innerHTML = list.map(u => `
+            <tr><td>${u.full_name}</td><td>${u.username}</td><td>${u.role}</td><td>${(u.branch_name || 'الكل').replace('فرع ', '')}</td></tr>
+        `).join('');
+    }
+
+    async function addUser() {
+        const count = parseInt(document.getElementById('users-count').innerText);
+        if (count >= 12) return alert('الحد الأقصى 12 مستخدم');
+        const body = {
+            full_name: document.getElementById('u-name').value,
+            username: document.getElementById('u-user').value,
+            password: document.getElementById('u-pass').value,
+            role: document.getElementById('u-role').value,
+            branch_id: document.getElementById('u-branch').value
+        };
+        if (!body.full_name || !body.username) return alert('أكمل البيانات');
+        await fetch('/api/users', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        loadUsers();
+    }
+</script>
+</body>
+</html>
